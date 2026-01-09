@@ -1,6 +1,6 @@
 import google.generativeai as genai
 
-genai.configure(api_key="AIzaSyBfjEpdmFgM0gyNj5tb10o3FdI11Idkfcg")
+genai.configure(api_key="")
 
 model = genai.GenerativeModel("models/gemini-pro")
 
