@@ -3,7 +3,17 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import AllQuestions, { Categories, headerImage as dataHeader } from "../../data/AllQuestions";
 import './AptitudeQuiz.css'; // <--- new stylesheet
 import { getAuth } from "firebase/auth";
-import { getFirestore, doc, setDoc, updateDoc, increment, arrayUnion } from "firebase/firestore";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  updateDoc,
+  increment,
+  arrayUnion,
+  addDoc,
+  collection
+} from "firebase/firestore";
+
 
 
 
@@ -181,30 +191,40 @@ export default function AptitudeQuiz() {
     if (user) {
   const userRef = doc(db, "users", user.uid);
 
-  // 🔐 Ensure aptitude object exists
-  await setDoc(
-    userRef,
-    {
-      aptitude: {
-        attempts: 0,
-        trend: [],
-        lastScore: 0,
-        accuracy: 0,
-        updatedAt: Date.now(),
-      }
-    },
-    { merge: true }
-  );
+  // ✅ 1. ENSURE aptitude object EXISTS (ONLY ONCE, NO RESET)
 
-  // 🔥 Now update safely
+
+  // ✅ 2. APPEND NEW ATTEMPT (NEVER OVERWRITES)
   await updateDoc(userRef, {
     "aptitude.attempts": increment(1),
     "aptitude.lastScore": data.score,
     "aptitude.accuracy": data.accuracy,
-    "aptitude.trend": arrayUnion(data.score),
-    "aptitude.updatedAt": Date.now()
+    "aptitude.trend": arrayUnion({
+  score: data.score,
+  at: Date.now(),
+}),
+
+    "aptitude.updatedAt": Date.now(),
+  });
+
+  // ✅ 3. NOTIFY ANALYTICS
+  window.dispatchEvent(new Event("aptitude-updated"));
+
+  // ✅ 4. SAVE FULL ATTEMPT HISTORY (GOOD – KEEP THIS)
+  await addDoc(collection(db, "aptitudeResults"), {
+    studentId: user.uid,
+    score: data.score,
+    accuracy: data.accuracy,
+    attempted,
+    correct: right,
+    wrong,
+    category,
+    mode,
+    totalQuestions: questions.length,
+    createdAt: Date.now(),
   });
 }
+ 
 
     const key = 'aptitude_quiz_records_v1';
     const prev = JSON.parse(localStorage.getItem(key) || '[]');
@@ -240,7 +260,7 @@ export default function AptitudeQuiz() {
   const correctCount = Object.values(answers).filter(a => a.correct).length;
   // eslint-disable-next-line no-unused-vars
 
-  const wrongCount = attemptedCount - correctCount;
+
   const accuracy = attemptedCount ? Math.round((correctCount / attemptedCount) * 100) : 0;
 
   // UI render

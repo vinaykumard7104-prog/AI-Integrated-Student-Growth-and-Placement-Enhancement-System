@@ -81,6 +81,67 @@ const RESOURCE_LINKS = [
     link: "https://www.livecareer.com/resources/resume-writing",
   },
 ];
+/* ---------- NEW RESOURCE PLAYLIST HUB ---------- */
+
+const RESOURCE_CATEGORIES = [
+  {
+    category: "Aptitude & Reasoning",
+    items: [
+      {
+        title: "IndiaBix – Aptitude Practice",
+        link: "https://www.indiabix.com/aptitude/questions-and-answers/",
+      },
+      {
+        title: "Aptitude & Reasoning Full Playlist",
+        link: "https://www.youtube.com/playlist?list=PL7C-DWw0pE6e6sFh5xVQGq2pY5rW5fH7E",
+      },
+    ],
+  },
+  {
+    category: "DSA & Coding",
+    items: [
+      {
+        title: "Striver A2Z DSA Course",
+        link: "https://takeuforward.org/strivers-a2z-dsa-course/",
+      },
+      {
+        title: "Abdul Bari – Data Structures",
+        link: "https://www.youtube.com/playlist?list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O",
+      },
+      {
+        title: "LeetCode Practice",
+        link: "https://leetcode.com/problemset/all/",
+      },
+    ],
+  },
+  {
+    category: "CS Fundamentals",
+    items: [
+      {
+        title: "Operating Systems – Gate Smashers",
+        link: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGFBD2-2joCpWOLUrDLvVV_",
+      },
+      {
+        title: "DBMS – Gate Smashers",
+        link: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+      },
+    ],
+  },
+  {
+    category: "Interview & Resume",
+    items: [
+      {
+        title: "HR Interview Questions Playlist",
+        link: "https://www.youtube.com/playlist?list=PL9ooVrP1hQOGpY8mZ6Hn6zPz3nN0wE9WZ",
+      },
+      {
+        title: "Resume Writing Guide",
+        link: "https://www.livecareer.com/resources/resume-writing",
+      },
+    ],
+  },
+];
+ 
 
 /* roadmap steps */
 const ROADMAP = [
@@ -205,11 +266,18 @@ const db = getFirestore();
 const user = auth.currentUser;
 
 if (user) {
-  updateDoc(doc(db, "users", user.uid), {
-    "assignments.completedCount": increment(1),
-    "assignments.lastCompletedAt": completedAt,
-    "assignments.updatedAt": Date.now()
-  });
+  const todayKey = new Date().toISOString().slice(0, 10);
+
+updateDoc(doc(db, "users", user.uid), {
+  "assignments.completedCount": increment(1),
+  "assignments.lastCompletedAt": completedAt,
+  "assignments.updatedAt": Date.now(),
+
+  // 🔥 ADD THESE LINES (DO NOT REMOVE ABOVE)
+  [`activity.daily.${todayKey}.assignmentsCompleted`]: increment(1),
+  "activity.lastActiveAt": Date.now(),
+});
+
 }
         // update daily goal/streak
         const day = completedAt.slice(0, 10);
@@ -306,6 +374,101 @@ if (user) {
     const correct = q.reduce((acc, qq, i) => acc + ((quizAnswers[i] === qq.answer) ? 1 : 0), 0);
     alert(`Quick Mock Result: ${correct} / ${q.length}`);
   };
+
+  /* ---------- NEW RESOURCE PLAYLIST HUB ---------- */
+
+const RESOURCE_CATEGORIES = [
+  {
+    category: "Aptitude & Reasoning",
+    items: [
+      {
+        title: "IndiaBix – Aptitude Practice",
+        link: "https://www.indiabix.com/aptitude/questions-and-answers/",
+      },
+      {
+        title: "Aptitude & Reasoning Full Playlist",
+        link: "https://www.youtube.com/playlist?list=PL7C-DWw0pE6e6sFh5xVQGq2pY5rW5fH7E",
+      },
+    ],
+  },
+  {
+    category: "DSA & Coding",
+    items: [
+      {
+        title: "Striver A2Z DSA Course",
+        link: "https://takeuforward.org/strivers-a2z-dsa-course/",
+      },
+      {
+        title: "Abdul Bari – Data Structures",
+        link: "https://www.youtube.com/playlist?list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O",
+      },
+      {
+        title: "LeetCode Practice",
+        link: "https://leetcode.com/problemset/all/",
+      },
+    ],
+  },
+  {
+    category: "CS Fundamentals",
+    items: [
+      {
+        title: "Operating Systems – Gate Smashers",
+        link: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGFBD2-2joCpWOLUrDLvVV_",
+      },
+      {
+        title: "DBMS – Gate Smashers",
+        link: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+      },
+    ],
+  },
+  {
+    category: "Interview & Resume",
+    items: [
+      {
+        title: "HR Interview Questions Playlist",
+        link: "https://www.youtube.com/playlist?list=PL9ooVrP1hQOGpY8mZ6Hn6zPz3nN0wE9WZ",
+      },
+      {
+        title: "Resume Writing Guide",
+        link: "https://www.livecareer.com/resources/resume-writing",
+      },
+    ],
+  },
+];
+/* ---------- CONTROLLED EXTERNAL REDIRECT ---------- */
+const openApprovedResource = (url) => {
+  try {
+    const parsed = new URL(url);
+
+    const APPROVED_DOMAINS = [
+      "leetcode.com",
+      "hackerrank.com",
+      "codechef.com",
+      "geeksforgeeks.org",
+      "indiabix.com",
+      "freecodecamp.org",
+      "livecareer.com",
+      "pramp.com",
+      "scaler.com",
+      "youtube.com",
+      "takeuforward.org",
+    ];
+
+    const allowed = APPROVED_DOMAINS.some(domain =>
+      parsed.hostname.includes(domain)
+    );
+
+    if (!allowed) {
+      alert("This external resource is restricted by the placement cell.");
+      return;
+    }
+
+    window.open(url, "_blank", "noopener,noreferrer");
+  } catch (err) {
+    alert("Invalid resource link.");
+  }
+};
+
 
   /* ---------- UI ---------- */
   return (
@@ -471,6 +634,68 @@ if (user) {
               <button className="btn ghost" onClick={() => openResource("https://www.freecodecamp.org/")}>FreeCodeCamp</button>
             </div>
           </div>
+          <div className="card mt">
+  <h3>Skill-wise Resources</h3>
+  <p className="muted">Curated playlists for placement preparation</p>
+
+  {RESOURCE_CATEGORIES.map((cat, i) => (
+    <div key={i} style={{ marginBottom: 14 }}>
+      <strong>{cat.category}</strong>
+      <ul>
+        {cat.items.map((r, j) => (
+          <li key={j}>
+            <button
+              className="link"
+              onClick={() => openApprovedResource(r.link)}
+            >
+              {r.title}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+<div className="card mt">
+  <h3>Preparation Milestones</h3>
+  <ul>
+    <li>✅ Resume Finalized</li>
+    <li>⬜ Aptitude Basics Completed</li>
+    <li>⬜ 150+ DSA Problems Solved</li>
+    <li>⬜ Mock Interview Attended</li>
+  </ul>
+</div>
+<div className="card mt">
+  <h3>Placement Tip</h3>
+  <blockquote className="muted">
+    “Consistency beats intensity. One problem a day compounds.”
+  </blockquote>
+</div>
+{/* ---------- SKILL-WISE RESOURCE HUB ---------- */}
+<div className="card mt">
+  <h3>Skill-wise Resources</h3>
+  <p className="muted">Curated playlists & portals for placements</p>
+
+  {RESOURCE_CATEGORIES.map((cat, i) => (
+    <div key={i} style={{ marginBottom: 14 }}>
+      <strong>{cat.category}</strong>
+      <ul>
+        {cat.items.map((r, j) => (
+          <li key={j}>
+            <button
+              className="link"
+              onClick={() => openApprovedResource(r.link)}
+            >
+              {r.title}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+
+
         </aside>
       </main>
 

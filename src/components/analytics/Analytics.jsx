@@ -37,8 +37,23 @@ export default function Analytics() {
 
   const [aptitudeTrend, setAptitudeTrend] = useState([]);
   const [placementReadiness, setPlacementReadiness] = useState([]);
+  const [aptitudeStats, setAptitudeStats] = useState({
+  totalAttempts: 0,
+  avgScore: 0,
+  bestScore: 0,
+  improvement: 0,
+});
+
 
   /* ------------------ FETCH ANALYTICS ------------------ */
+  useEffect(() => {
+  const handler = () => {
+    setLoading(true);
+  };
+  window.addEventListener("aptitude-updated", handler);
+  return () => window.removeEventListener("aptitude-updated", handler);
+}, []);
+
 useEffect(() => {
   async function fetchAnalytics() {
     try {
@@ -49,6 +64,8 @@ useEffect(() => {
         return;
       }
 
+      
+
       const db = getFirestore();
 
       if (role === "student") {
@@ -57,27 +74,69 @@ useEffect(() => {
         if (!snap.exists()) return;
 
         const data = snap.data();
-        const aptitude = data.analytics?.aptitude || {};
+        const aptitude = data.aptitude || {};
+const trend = Array.isArray(aptitude.trend) ? aptitude.trend : [];
+
+        const scores = trend.map(t => t.score);
+
+const totalAttempts = scores.length;
+
+const avgScore =
+  totalAttempts > 0
+    ? Math.round(scores.reduce((a, b) => a + b, 0) / totalAttempts)
+    : 0;
+
+const bestScore =
+  totalAttempts > 0 ? Math.max(...scores) : 0;
+
+const improvement =
+  totalAttempts > 1 ? scores[scores.length - 1] - scores[0] : 0;
+
+
+
+/* ✅ SAVE TO STATE */
+setAptitudeStats({
+  totalAttempts,
+  avgScore,
+  bestScore,
+  improvement,
+});
+
+
+const assignments = data.assignments || {};
+const jobs = data.jobs || {};
+
 
         setSummary({
-          totalStudents: 1,
-          activeToday: 1,
-          avgAptitude: aptitude.lastScore || 0,
-          placementsThisMonth: data.jobs?.appliedCount || 0,
-        });
+  totalStudents: 1,
+  activeToday: assignments.completedCount > 0 ? 1 : 0,
+  avgAptitude: avgScore,
+
+  placementsThisMonth: jobs.appliedCount || 0,
+});
 
         setAptitudeTrend(
-          (aptitude.trend || []).map((s, i) => ({
-            label: `Attempt ${i + 1}`,
-            score: s,
-          }))
-        );
+  trend.map((t, i) => ({
+    label: `Attempt ${i + 1}`,
+    score: t.score,
+  }))
+);
+       let readiness = "Not Ready";
 
-        setPlacementReadiness([
-          { level: "Not Ready", count: aptitude.lastScore < 40 ? 1 : 0 },
-          { level: "Partially Ready", count: aptitude.lastScore >= 40 && aptitude.lastScore < 70 ? 1 : 0 },
-          { level: "Ready", count: aptitude.lastScore >= 70 ? 1 : 0 },
-        ]);
+if (avgScore >= 70 && jobs.appliedCount > 0) {
+  readiness = "Ready";
+} else if (avgScore >= 40) {
+  readiness = "Partially Ready";
+}
+
+
+setPlacementReadiness([
+  { level: "Not Ready", count: readiness === "Not Ready" ? 1 : 0 },
+  { level: "Partially Ready", count: readiness === "Partially Ready" ? 1 : 0 },
+  { level: "Ready", count: readiness === "Ready" ? 1 : 0 },
+]);
+
+
       }
 
       if (role === "faculty") {
@@ -225,19 +284,25 @@ useEffect(() => {
       <div className="analytics-panel">
         <h3>🧠 AI Interpretation</h3>
 
-        {role === "faculty" ? (
-          <ul className="muted">
-            <li>• Cohort aptitude trend improving week-over-week</li>
-            <li>• Resume quality strongly correlates with placement readiness</li>
-            <li>• Intervention suggested for bottom 20% students</li>
-          </ul>
-        ) : (
-          <ul className="muted">
-            <li>• Your aptitude score is above cohort average</li>
-            <li>• Resume strength needs improvement for placement readiness</li>
-            <li>• AI suggests: 2 mock tests + 1 measurable project</li>
-          </ul>
-        )}
+        {role === "student" ? (
+  <ul className="muted">
+    <li>• Total attempts: {aptitudeStats.totalAttempts}</li>
+    <li>• Best score: {aptitudeStats.bestScore}%</li>
+    <li>• Average score: {aptitudeStats.avgScore}%</li>
+    <li>
+      • Improvement:{" "}
+      {aptitudeStats.improvement >= 0 ? "+" : ""}
+      {aptitudeStats.improvement}%
+    </li>
+  </ul>
+) : (
+  <ul className="muted">
+    <li>• Cohort aptitude trend improving week-over-week</li>
+    <li>• Resume quality strongly correlates with placement readiness</li>
+    <li>• Intervention suggested for bottom 20% students</li>
+  </ul>
+)}
+
       </div>
     </div>
   );
