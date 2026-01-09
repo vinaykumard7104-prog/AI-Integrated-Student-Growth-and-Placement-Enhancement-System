@@ -1,57 +1,66 @@
-import os
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from dotenv import load_dotenv
-import google.generativeai as genai
+import ollama
 
-# Load env
-load_dotenv()
-
-GEMINI_KEY = os.getenv("GEMINI_API_KEY")
-print("Loaded Gemini key:", GEMINI_KEY)
-
-if not GEMINI_KEY:
-    raise RuntimeError("GEMINI_API_KEY missing in .env")
-
-# Configure Gemini
-genai.configure(api_key=GEMINI_KEY)
-
-# Flask app
 app = Flask(__name__)
 CORS(app)
 
-# Model (free + fast)
-model = genai.GenerativeModel("models/gemini-pro")
+SYSTEM_PROMPT =SYSTEM_PROMPT = """
+You are an AI career guidance assistant for college students.
+
+Rules:
+- Always respond in clear STEP-BY-STEP format
+- Use headings like: Step 1, Step 2, Step 3
+- Use bullet points under each step
+- Keep sentences short and simple
+- Do NOT write long paragraphs
+- Make the answer easy to read for beginners
+
+Example format:
+
+Step 1: Learn Basics
+- Point 1
+- Point 2
+
+Step 2: Practice
+- Point 1
+- Point 2
+"""
+
 
 @app.route("/", methods=["GET"])
 def home():
-    return "Gemini Chat Backend running ✅"
+    return "Ollama Career Chat Backend Running ✅"
 
 @app.route("/api/chat", methods=["POST"])
 def chat():
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     message = data.get("message", "").strip()
 
     if not message:
-        return jsonify({"ok": False, "error": "Message required"}), 400
+        return jsonify({"reply": "Please enter a message."})
 
     try:
-        prompt = (
-            "You are a career guidance assistant for college students.\n"
-            "Give clear skill roadmap, projects, and next steps.\n\n"
-            f"User: {message}"
+        response = ollama.chat(
+            model="llama3",  # 🔁 change to "mistral" if needed
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": message}
+            ],
+            options={
+                "temperature": 0.7,
+                "num_predict": 300  # 🔥 prevents crashes
+            }
         )
 
-        response = model.generate_content(prompt)
-
-        return jsonify({
-            "ok": True,
-            "reply": response.text
-        })
+        reply = response["message"]["content"]
+        return jsonify({"reply": reply})
 
     except Exception as e:
-        print("Gemini Error:", e)
-        return jsonify({"ok": False, "error": "AI failed"}), 500
+        print("🔥 OLLAMA ERROR:", e)
+        return jsonify({
+            "reply": "⚠️ AI is busy right now. Please try again in a moment."
+        })
 
 if __name__ == "__main__":
     app.run(port=5002, debug=True)

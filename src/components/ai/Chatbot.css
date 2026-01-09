@@ -75,3 +75,32 @@
   background: linear-gradient(90deg,#7b3ef0,#a855f7);
   color: white;
 }
+.bot-message {
+  background: linear-gradient(135deg, #6a5cff, #8b7cff);
+}
+.thinking {
+  font-style: italic;
+  opacity: 0.8;
+  animation: pulse 1.4s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.4; }
+  50% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+.dots::after {
+  content: "";
+  animation: dots 1.5s steps(3, end) infinite;
+}
+
+@keyframes dots {
+  0% { content: ""; }
+  33% { content: "."; }
+  66% { content: ".."; }
+  100% { content: "..."; }
+}
+.chat-message {
+  white-space: pre-wrap;   /* 🔥 THIS IS THE KEY */
+  line-height: 1.6;
+}

@@ -237,3 +237,11 @@ button:focus, a:focus, input:focus { outline: 3px solid rgba(124,58,237,0.14); o
    - Remove background-image from .app-main above
    - Set inline style in React: style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/assets/bg-dashboard.jpg)` }}
 */
+/* FORCE DARK BACKGROUND FOR ALL DASHBOARD PAGES */
+.dashboard-content,
+.page-content,
+.main-content,
+.content-wrapper,
+.aptitude-container {
+  background: transparent !important;
+}

@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 import os
 
 load_dotenv()
-genai.configure(api_key=os.getenv(""))
+genai.configure(api_key=os.getenv("AIzaSyBfjEpdmFgM0gyNj5tb10o3FdI11Idkfcg"))
 
 models = genai.list_models()
 for m in models:

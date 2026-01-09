@@ -240,7 +240,7 @@ export default function AptitudeQuiz() {
   const correctCount = Object.values(answers).filter(a => a.correct).length;
   // eslint-disable-next-line no-unused-vars
 
-  
+  const wrongCount = attemptedCount - correctCount;
   const accuracy = attemptedCount ? Math.round((correctCount / attemptedCount) * 100) : 0;
 
   // UI render

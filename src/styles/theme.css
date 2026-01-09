@@ -306,3 +306,94 @@ select:-moz-focusring {
   color: transparent;
   text-shadow: 0 0 0 #000;
 }
+body,
+#root {
+  background: linear-gradient(
+    135deg,
+    #060b1a,
+    #0b1228,
+    #060b1a
+  );
+}
+/* FORCE DARK BACKGROUND FOR ALL DASHBOARD PAGES */
+.dashboard-content,
+.page-content,
+.main-content,
+.content-wrapper,
+.aptitude-container {
+  background: transparent !important;
+}
+/* =========================================================
+   FINAL HARD FIX — REMOVE GREY LAYOUT BACKGROUND COMPLETELY
+   ========================================================= */
+
+.dashboard,
+.dashboard-layout,
+.dashboard-wrapper,
+.dashboard-container,
+.student-dashboard,
+.student-layout,
+.layout-content,
+.layout-main,
+.main-wrapper,
+.main-container,
+.content-area,
+.content,
+.container,
+.container-fluid {
+  background: transparent !important;
+}
+.aptitude-container .card {
+  backdrop-filter: blur(6px);
+}
+/* =========================================================
+   GLOBAL DASHBOARD BACKGROUND OVERRIDE (MASTER FIX)
+   Removes grey/white layer behind ALL modules
+   ========================================================= */
+
+/* Kill any dashboard/layout background */
+.dashboard,
+.dashboard-layout,
+.dashboard-main,
+.dashboard-container,
+.dashboard-content,
+.layout,
+.layout-content,
+.page-wrapper,
+.page-content,
+.main-content,
+.content-area,
+.content-wrapper,
+.container,
+.container-fluid,
+.MuiContainer-root {
+  background: transparent !important;
+}
+
+/* Force main app shell to own the background */
+.app-shell,
+.app-main,
+#root > div,
+#root > div > div {
+  background: transparent !important;
+}
+
+/* If inline styles inject grey */
+div[style*="background: rgb(229"],
+div[style*="background: rgb(240"],
+div[style*="background: rgb(243"],
+div[style*="background: #e5e7eb"],
+div[style*="background: #f3f4f6"],
+div[style*="background-color: rgb"] {
+  background: transparent !important;
+}
+
+/* Ensure BODY gradient is always visible */
+html, body, #root {
+  background: linear-gradient(
+    135deg,
+    #060b1a,
+    #0b1228,
+    #060b1a
+  ) fixed !important;
+}

@@ -1,28 +1,53 @@
 import React, { useState } from "react";
 import "./Chatbot.css";
 
-const API_URL = "http://127.0.0.1:5002/api/chat"; // backend URL
+// ✅ Backend URL from environment variable
+const API_URL = process.env.REACT_APP_API_URL;
+console.log("API URL:", API_URL);
+
+function TypeWriter({ text, speed = 20 }) {
+  const [displayed, setDisplayed] = React.useState("");
+
+  React.useEffect(() => {
+    let i = 0;
+    setDisplayed("");
+    const interval = setInterval(() => {
+      setDisplayed(prev => prev + text.charAt(i));
+      i++;
+      if (i >= text.length) clearInterval(interval);
+    }, speed);
+
+    return () => clearInterval(interval);
+  }, [text, speed]);
+
+  return <span>{displayed}</span>;
+}
+
 
 export default function Chatbot() {
   const [messages, setMessages] = useState([
-    { role: "bot", text: "Hi 👋 I am your AI career assistant. Ask me anything!" }
+    {
+      role: "bot",
+      text: "Hi 👋 I am your AI career assistant. Ask me anything!"
+    }
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function sendMessage() {
+  const sendMessage = async () => {
     const trimmed = input.trim();
     if (!trimmed || loading) return;
 
-    const userMsg = { role: "user", text: trimmed };
-
-    // show user message immediately
-    setMessages(prev => [...prev, userMsg]);
+    setMessages(prev => [...prev, { role: "user", text: trimmed }]);
     setInput("");
     setLoading(true);
 
     try {
-      const res = await fetch(API_URL, {
+      if (!API_URL) {
+        throw new Error("Backend API URL not configured");
+      }
+
+      const res = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -30,14 +55,13 @@ export default function Chatbot() {
         body: JSON.stringify({ message: trimmed })
       });
 
-      // backend reachable but error
       if (!res.ok) {
-        throw new Error(`HTTP error ${res.status}`);
+        throw new Error(`Server error: ${res.status}`);
       }
 
       const data = await res.json();
 
-      if (data && data.ok && data.reply) {
+      if (data?.reply) {
         setMessages(prev => [
           ...prev,
           { role: "bot", text: data.reply }
@@ -45,26 +69,29 @@ export default function Chatbot() {
       } else {
         setMessages(prev => [
           ...prev,
-          { role: "bot", text: "⚠️ AI responded with an error. Try again." }
+          {
+            role: "bot",
+            text: "⚠️ I couldn't generate a response. Please try again."
+          }
         ]);
       }
-    } catch (err) {
-      console.error("Chatbot error:", err);
+    } catch (error) {
+      console.error("Chatbot error:", error);
       setMessages(prev => [
         ...prev,
         {
           role: "bot",
           text:
-            "❌ Server not reachable.\n\n" +
-            "✔ Is Flask running?\n" +
-            "✔ Port 5002 open?\n" +
+            "❌ Unable to reach AI server.\n\n" +
+            "✔ Backend running?\n" +
+            "✔ Correct API URL?\n" +
             "✔ CORS enabled?"
         }
       ]);
     } finally {
       setLoading(false);
     }
-  }
+  };
 
   return (
     <div className="chatbot-container">
@@ -76,13 +103,19 @@ export default function Chatbot() {
             key={i}
             className={`chat-message ${m.role === "user" ? "user" : "bot"}`}
           >
-            {m.text}
+            {m.role === "bot" ? (
+  <TypeWriter text={m.text} />
+) : (
+  m.text
+)}
+
           </div>
         ))}
 
         {loading && (
           <div className="chat-message bot thinking">
-            Thinking…
+            Thinking<span className="dots"></span>
+
           </div>
         )}
       </div>
