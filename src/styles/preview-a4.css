@@ -1,0 +1,141 @@
+/* src/styles/preview-a4.css — improved A4 styling and print rules */
+
+.a4-viewport {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  width: 100%;
+}
+
+/* scale wrapper so sheet fits into preview panel on screen */
+.a4-scale {
+  transform-origin: top left;
+  transform: scale(0.72); /* tweak to taste so sheet fits your UI */
+  transition: transform .12s ease;
+}
+.a4-scale:hover { transform: scale(0.78); }
+
+/* Real A4 sheet */
+.a4-sheet {
+  width: 210mm;
+  height: 297mm;
+  padding: 16mm;          /* print margin inside sheet */
+  background: #ffffff;
+  color: #111;            /* printed text color */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  border-radius: 6px;
+  box-sizing: border-box;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 11pt;        /* base print font size */
+  line-height: 1.35;
+}
+
+/* Safety: ensure inner content stays within printable width */
+.resume-a4-inner {
+  width: 100%;
+  max-width: calc(210mm - 32mm); /* page width minus left+right padding */
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Header layout (name + contact on right) */
+.resume-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.resume-header .title {
+  font-size: 18pt;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 4px 0;
+}
+.resume-header .sub {
+  color: #444;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* visual rule */
+.resume-hr {
+  border: none;
+  border-top: 1px solid #d0d5d9;
+  margin: 8px 0 14px;
+}
+
+/* Sections */
+.section {
+  margin-bottom: 12px;
+}
+.section h2 {
+  font-size: 13pt;
+  margin: 6px 0 8px;
+  font-weight: 800;
+  color: #111;
+}
+.section p, .section li {
+  color: #222;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  font-size: 11pt;
+}
+
+/* Items that should not break across pages */
+.experience-item, .project-item {
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin-bottom: 8px;
+}
+
+/* Experience styling */
+.experience-item .role {
+  font-weight: 800;
+  font-size: 11pt;
+  color: #111;
+}
+.experience-item .company {
+  font-weight: 700;
+  color: #333;
+}
+.experience-item .meta {
+  color: #666;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Skills list */
+.skills-list {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.skill-pill {
+  background: #f2f4f7;
+  color: #111;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-weight:700;
+  font-size: 10pt;
+}
+
+/* Footer small line */
+.resume-footer { margin-top: 18px; color: #666; font-size: 9pt; }
+
+/* Print rules — make sheet the only visible element and remove shadow */
+@page { size: A4; margin: 10mm; }
+@media print {
+  body * { visibility: hidden !important; }
+  .a4-sheet, .a4-sheet * { visibility: visible !important; }
+  .a4-sheet { box-shadow: none !important; margin: 0 !important; border-radius: 0 !important; page-break-after: always; }
+  .print-hide { display: none !important; }
+}
+
+/* Small screen tweak for on-screen preview */
+@media (max-width: 900px) {
+  .a4-scale { transform: scale(0.5); }
+}

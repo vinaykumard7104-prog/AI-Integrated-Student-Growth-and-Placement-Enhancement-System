@@ -1,0 +1,61 @@
+/* Assignments.css - dark-friendly UI for the enhanced assignments module */
+.assign-page { display:flex; flex-direction:column; gap:16px; padding: 6px 0; color:var(--fg); }
+.assign-header { display:flex; justify-content:space-between; align-items:center; padding: 18px; border-radius:12px; background: rgba(255,255,255,0.02); border:1px solid var(--border); }
+.assign-controls { display:flex; gap:8px; align-items:center; }
+.progress-pill { background: rgba(255,255,255,0.03); padding:8px 12px; border-radius:20px; display:flex; gap:8px; align-items:center; font-weight:700; }
+.streak-pill { background: rgba(142,88,255,0.07); padding:8px 12px; border-radius:20px; color:var(--accent); font-weight:700; }
+.assign-grid { display:grid; grid-template-columns: 1fr 380px; gap:18px; margin-top:8px; }
+
+/* Card */
+.card { padding:16px; border-radius:12px; background: var(--card-bg); border: 1px solid var(--border); color: var(--fg); box-shadow: 0 8px 24px rgba(0,0,0,0.2) inset; }
+.mt { margin-top: 12px; }
+.muted { color: var(--fg-muted); }
+
+/* task list */
+.task-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+.task-item { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:14px; border-radius:10px; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.02); }
+.task-item.done { opacity:0.72; text-decoration:line-through; }
+.task-main { display:flex; gap:12px; align-items:flex-start; }
+.task-checkbox input { width:18px; height:18px; accent-color: #8e58ff; }
+.task-meta { display:flex; flex-direction:column; gap:6px; }
+.task-title { font-weight:700; font-size:15px; color:var(--fg); }
+.task-desc { font-size:13px; color:var(--fg-muted); }
+.task-aux { display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; }
+.tag { background: rgba(255,255,255,0.02); padding:6px 8px; border-radius:8px; font-size:12px; display:inline-flex; gap:6px; align-items:center; color:var(--fg-muted); }
+.task-actions { display:flex; gap:8px; align-items:center; }
+
+/* right column */
+.assign-right { display:flex; flex-direction:column; gap:12px; }
+
+/* resource */
+.resource { display:flex; justify-content:space-between; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.01); }
+.resource:last-child { border-bottom: none; }
+.res-title { display:flex; gap:8px; align-items:center; font-weight:600; color:var(--fg); }
+.small { font-size: 12px; color:var(--fg-muted); }
+
+/* quick links and buttons */
+.btn { padding:8px 10px; border-radius:8px; background:transparent; color:var(--fg); border:1px solid var(--border); cursor:pointer; }
+.btn.primary { background:linear-gradient(90deg,var(--accent), #8e58ff); color:white; border:none; }
+.btn.ghost { background:transparent; border:1px solid var(--border); color:var(--fg); }
+
+/* progress bar */
+.stat { margin-top:6px; }
+.stat .label { color:var(--fg-muted); }
+.stat .value { font-weight:800; font-size:18px; margin-top:6px; color:var(--fg); }
+.progress { height:10px; background:rgba(255,255,255,0.02); border-radius:999px; margin-top:8px; overflow:hidden; }
+.progress-bar { height:100%; background:linear-gradient(90deg,var(--accent), #8e58ff); width:30%; transition:width .5s ease; }
+
+/* weekly chart */
+.week-chart .bar { width:100%; }
+
+/* quiz modal */
+.quiz-modal { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.5); z-index:1200; }
+.quiz-card { width:760px; max-width:94%; border-radius:12px; background:var(--card-bg); padding:18px; border:1px solid var(--border); color:var(--fg); }
+.quiz-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.q-block { margin-bottom:12px; }
+.opts { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+.opt { padding:8px 10px; border-radius:8px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.02); cursor:pointer; color:var(--fg); }
+.opt.chosen { background:linear-gradient(90deg,var(--accent), #8e58ff); color:white; border:none; }
+
+/* small utilities */
+.link { color:var(--accent); text-decoration:none; font-weight:600; }

@@ -1,0 +1,308 @@
+/* ============================================================================ 
+   STRATOGEN — DARK THEME: FORCE ASSIGNMENTS-LIKE DARK CARDS
+   Aggressive full theme that overrides white containers and inputs.
+   Paste OVER your existing theme.css and hard-refresh (Ctrl+F5).
+   ============================================================================ */
+
+/* ---------------- ROOT COLORS ---------------- */
+:root{
+  --bg: #071022;
+  --bg-2: #0b1320;
+  --panel: #0c1116;
+  --card-bg: #071018;
+  --card-bg-2: #07121a;
+  --muted: #96a7bd;
+  --fg: #eaf3ff;
+  --accent: #7b3ef0;
+  --accent-2: #a855f7;
+  --border: rgba(255,255,255,0.04);
+  --card-elev: 0 18px 50px rgba(0,0,0,0.65);
+  --soft-elev: 0 12px 36px rgba(0,0,0,0.6);
+  --radius: 12px;
+}
+
+/* ---------------- GLOBAL RESET ---------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%) fixed !important;
+  color: var(--fg) !important;
+  font-family: "Inter","Segoe UI",Roboto,Arial,sans-serif;
+  line-height: 1.45;
+}
+
+/* Force remove white backgrounds set inline or by classes */
+[style*="background: #fff"], [style*="background:#fff"], [style*="background: white"],
+[style*="background: #ffffff"], [style*="background-color: #fff"], [style*="background-color:#fff"],
+.bg-white, .card-white, .panel-white, .white-card, .paper, .paper-white {
+  background: transparent !important;
+  color: var(--fg) !important;
+}
+
+/* ---------------- LAYOUT ---------------- */
+.app-shell { min-height: 100vh; display:flex; }
+.app-sidebar {
+  width: 260px;
+  background: linear-gradient(180deg,#071526 0%, #071623 100%) !important;
+  color: var(--fg) !important;
+  padding: 22px;
+  border-right: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+.app-main { flex:1; padding: 28px 36px; background: transparent; }
+
+/* Header */
+.app-header {
+  position: sticky; top:0; z-index:70;
+  background: linear-gradient(180deg,var(--panel), rgba(12,17,22,0.94)) !important;
+  color: var(--fg) !important; padding: 12px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+.app-header .brand { color: var(--accent-2); font-weight:900; }
+
+/* ---------------- SIDEBAR LINKS ---------------- */
+.sidebar-link {
+  display:flex; align-items:center; gap:12px; padding:12px; border-radius:10px;
+  color: var(--muted); font-weight:700; transition: all .14s ease;
+}
+.sidebar-link:hover { background: rgba(255,255,255,0.02) !important; color: var(--fg) !important; }
+.sidebar-link.active, .sidebar-link[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(123,62,240,0.12), rgba(168,93,248,0.06)) !important;
+  color: var(--fg) !important; border-left: 4px solid var(--accent);
+  box-shadow: inset 0 0 0 1px rgba(168,93,248,0.04) !important;
+}
+
+/* ---------------- GENERIC CARD / PANEL (ASSIGNMENTS STYLE) ---------------- */
+.card, .panel, .module-card, .analytics-card, .dashboard-card, .feature-card, .module {
+  background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-bg-2) 100%) !important;
+  color: var(--fg) !important;
+  border-radius: var(--radius) !important;
+  padding: 18px !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--card-elev) !important;
+}
+
+/* Large header-like panels (top of page) */
+.header-panel, .page-header {
+  background: linear-gradient(180deg, rgba(8,12,16,0.96), rgba(6,10,14,0.96)) !important;
+  border-radius: var(--radius) !important; padding: 20px; box-shadow: 0 18px 60px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.03) !important;
+}
+
+/* Card headings and page titles */
+.page-title, .panel h1, .card h1, .section-title {
+  color: var(--accent-2) !important; font-weight:900; margin: 0 0 12px 0;
+  text-shadow: none !important;
+}
+
+/* Card text */
+.card p, .card label, .card span, .module-card p {
+  color: var(--fg) !important; opacity:1 !important; font-weight:600;
+}
+.small-muted, .muted, .help-text { color: var(--muted) !important; font-weight:600; }
+
+/* ---------------- BUTTONS ---------------- */
+button, .btn, .button {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06)) !important;
+  color: var(--fg) !important; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.04) !important; font-weight:800;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6) !important;
+}
+.btn-primary { background: linear-gradient(90deg,var(--accent),var(--accent-2)) !important; color:#fff !important; border:none !important; }
+
+/* Pills / Tabs */
+.pill, .chip, .step-pill, .template-pill {
+  background: rgba(255,255,255,0.02) !important; color: var(--fg) !important;
+  border: 1px solid rgba(255,255,255,0.03) !important; font-weight:800; padding:10px 14px; border-radius:10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6) !important;
+}
+
+/* ---------------- FORMS & INPUTS (DARK, WHITE TEXT) ---------------- */
+/* Primary: make inputs and textareas dark like assignment page and ensure typed text is visible */
+input, textarea, select, .form-control, .input, .form-input {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12)) !important;
+  color: var(--fg) !important;
+  -webkit-text-fill-color: var(--fg) !important; /* chrome */
+  border: 1px solid rgba(255,255,255,0.04) !important;
+  padding: 10px 12px !important; border-radius: 8px !important;
+  font-weight:700 !important; box-shadow: 0 6px 18px rgba(0,0,0,0.6) inset !important;
+}
+
+/* Placeholder readable but muted */
+input::placeholder, textarea::placeholder { color: #a9bacf !important; opacity: 1 !important; font-weight:600; }
+
+/* Keep focus visible */
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid rgba(168,93,248,0.14) !important; outline-offset: 2px !important;
+  box-shadow: 0 10px 30px rgba(123,62,240,0.06) !important;
+}
+
+/* If any input was previously forced to white BG by inline style, override */
+input[style*="background"], textarea[style*="background"], select[style*="background"] {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12)) !important;
+  color: var(--fg) !important; -webkit-text-fill-color: var(--fg) !important;
+}
+
+/* ---------------- ANALYTICS / KPI ---------------- */
+.analytics .stat-card, .stat-card, .kpi-card {
+  background: linear-gradient(180deg,#07101a 0%, #071219 100%) !important;
+  border-radius: 12px !important; padding: 18px !important;
+  border: 1px solid rgba(255,255,255,0.04) !important; box-shadow: 0 14px 40px rgba(0,0,0,0.6) !important;
+}
+.stat-card .label { color: var(--muted) !important; font-weight:700; }
+.stat-card .value { color: #fff !important; font-weight:900; font-size:1.6rem !important; }
+
+/* Chart placeholder */
+.chart-placeholder { border: 1px dashed rgba(255,255,255,0.06) !important; padding: 28px !important; border-radius: 10px !important; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02)) !important; color: var(--muted) !important; }
+
+/* ---------------- ASSIGNMENTS TASK STYLE ---------------- */
+.task-list, .task-card, .assignment-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.05)) !important;
+  border-radius: 14px !important; padding: 18px !important; border: 1px solid rgba(255,255,255,0.03) !important;
+  box-shadow: 0 14px 44px rgba(0,0,0,0.6) !important;
+}
+.task-item { background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.03)) !important; border-radius:10px; padding:16px; margin-bottom:12px; border:1px solid rgba(255,255,255,0.02); }
+
+/* ---------------- RESUME BUILDER: FORCE ASSIGNMENTS LOOK ---------------- */
+/* Overwrite the big white resume box and inner white containers */
+.resume .main-card, .resume-builder .main-card, .resume .form-card, .resume-builder .form-card, .resume .personal-card,
+.resume .form-wrapper, .resume .form-inner, .resume .big-white, .resume .inner, .resume .white-box, .form-card.white {
+  background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-bg-2) 100%) !important;
+  color: var(--fg) !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255,255,255,0.03) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,0.7) !important;
+  padding: 22px !important;
+}
+
+/* If some nested selector still shows white, target common subcontainers */
+.resume .form-wrapper > div, .resume .main-card > .panel, .resume .main-card > .card,
+.resume .form-wrapper .card, .resume .form-wrapper .panel {
+  background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2)) !important;
+  color: var(--fg) !important;
+  border: 1px solid rgba(255,255,255,0.02) !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.6) !important;
+}
+
+/* Tabs / step pills - dark compact */
+.resume-tabs .pill, .resume .step-pill, .template-pill {
+  background: rgba(255,255,255,0.02) !important;
+  color: var(--fg) !important; border: 1px solid rgba(255,255,255,0.03) !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6) !important; font-weight:800; padding:10px 14px; border-radius:10px;
+}
+
+/* Form sections appear like assignment sub-cards */
+.resume .form-section {
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.04)) !important;
+  border-radius: 10px !important; padding: 16px !important; margin-bottom: 14px !important;
+  border: 1px solid rgba(255,255,255,0.02) !important;
+}
+
+/* Buttons near resume */
+.resume .btn, .resume-builder .btn, .resume-card .btn {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)) !important; color:#fff !important; border:none !important;
+  box-shadow: 0 12px 36px rgba(123,62,240,0.12) !important; font-weight:900 !important;
+}
+.resume .btn-secondary { background: rgba(255,255,255,0.03) !important; color: var(--fg) !important; border:1px solid rgba(255,255,255,0.03) !important; }
+
+/* Progress indicator look like assignment */
+.resume .progress-pill { background: rgba(255,255,255,0.03) !important; color: var(--fg) !important; padding:8px 12px; border-radius:999px; font-weight:800; }
+
+/* ---------------- LIVE PREVIEW (RIGHT PANEL) ---------------- */
+.resume-preview .preview-card, .preview-card {
+  background: linear-gradient(180deg,#593b3b 0%, #04101a 100%) !important;
+  border-radius: 12px !important; padding:20px !important; border: 1px solid rgba(255,255,255,0.04) !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.7) !important; color: var(--fg) !important;
+}
+.preview-card h1, .preview-card .name { color: var(--accent-2) !important; font-weight:900 !important; font-size:1.5rem !important; }
+.preview-card p, .preview-card li { color: #eaf3ff !important; font-weight:700 !important; }
+.skill-badge { background: rgba(255,255,255,0.03) !important; color: var(--muted) !important; padding:6px 8px; border-radius:8px; font-weight:800; }
+
+/* ---------------- LAST-RESORT INLINE STYLE OVERRIDES ---------------- */
+/* If something still sets white via inline style, catch it here */
+*[style*="background: white"] , *[style*="#fff"], *[style*="#ffffff"], *[style*="background:#fff"] {
+  background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-bg-2) 100%) !important;
+  color: var(--fg) !important;
+  border-color: rgba(255,255,255,0.03) !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.6) !important;
+}
+
+/* Force text color on inputs even if inline style present */
+input[style], textarea[style], select[style] {
+  color: var(--fg) !important;
+  -webkit-text-fill-color: var(--fg) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12)) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+}
+
+/* If any element used bootstrap 'jumbotron' or 'well', convert to dark variant */
+.jumbotron, .well, .panel-default, .container .well {
+  background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-bg-2) 100%) !important;
+  color: var(--fg) !important; border: 1px solid rgba(255,255,255,0.03) !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.6) !important; padding: 18px !important;
+}
+
+/* Sticky last-resort force: make any element with class containing "white" dark */
+[class*="white"] {
+  background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-bg-2) 100%) !important;
+  color: var(--fg) !important;
+}
+
+/* Make sure any 'ghost' or 'pale' text isn't faint */
+.pale-text, .ghost-text, .faint, .text-faint, [class*="ghost"], [class*="pale"] {
+  color: var(--fg) !important; opacity: 1 !important; text-shadow:none !important;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 1000px) {
+  .app-sidebar { width: 64px !important; padding: 16px 8px !important; }
+  .app-main { padding: 16px !important; }
+  .card, .resume .main-card { padding: 12px !important; border-radius: 10px !important; }
+  .resume-builder { grid-template-columns: 1fr !important; gap: 16px !important; }
+}
+
+/* ---------------- FINAL NOTES ---------------- */
+/* 1) After pasting this file, hard-refresh (Ctrl+F5).  
+   2) If a specific white box remains, open DevTools, right-click it -> Copy -> "Copy selector" and paste that selector here.  
+      I will add a single targeted override to catch it.  
+   3) This CSS is intentionally aggressive — once pages look correct we can prune and make it lighter. */
+
+/* ===============================
+   FIX: Dropdown option text color
+   Applies to ALL select dropdowns
+   =============================== */
+
+/* Dropdown container */
+select {
+  color: var(--fg);
+  background-color: var(--panel);
+}
+
+/* Dropdown menu options */
+select option {
+  color: #000 !important;          /* BLACK TEXT */
+  background-color: #ffffff !important;
+}
+
+/* Selected option */
+select option:checked {
+  background-color: #2563eb !important; /* blue highlight */
+  color: #ffffff !important;
+}
+
+/* Hovered option (some browsers) */
+select option:hover {
+  background-color: #e5e7eb !important;
+  color: #000 !important;
+}
+
+/* Firefox specific fix */
+select:-moz-focusring {
+  color: transparent;
+  text-shadow: 0 0 0 #000;
+}

@@ -1,0 +1,641 @@
+/* ============================================================================ 
+   ResumeBuilder — Dark theme (matches app theme)
+   Replace src/components/resume/ResumeBuilder.css with this file.
+   - High contrast headings and readable form controls
+   - Purple accents to match the sidebar/header
+   - Two-column layout: left = form, right = preview & strength meter
+   ============================================================================ */
+
+/* ---------------- ROOT COLORS ---------------- */
+:root{
+  --bg: #0b1116;            /* page background */
+  --panel: #0e1620;         /* header/panel dark */
+  --card: #0b1318;          /* card background */
+  --card-2: #07101a;        /* alternate card */
+  --muted: #203d62;         /* muted text */
+  --fg: #e6eef8;            /* main foreground */
+  --accent: #7b3ef0;        /* purple accent */
+  --accent-2: #a855f7;      /* lighter purple */
+  --input-bg: rgba(255,255,255,0.02);
+  --border: rgba(255,255,255,0.04);
+  --soft-shadow: 0 12px 36px rgba(2,6,20,0.6);
+  --soft-elev: 0 10px 28px rgba(2,6,20,0.55);
+  --glass: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  --radius: 12px;
+}
+
+/* ---------------- GLOBAL RESET ---------------- */
+* { box-sizing: border-box; }
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(1000px 400px at 10% 10%, rgba(123,62,240,0.03), transparent), linear-gradient(180deg, var(--bg) 0%, #071022 100%);
+  color: var(--fg);
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+}
+
+/* Defensive: force card backgrounds dark if inline white present */
+*[style*="background: white"], *[style*="#fff"], .bg-white, .card-white {
+  background: linear-gradient(180deg, var(--card) 0%, var(--card-2) 100%) !important;
+  color: var(--fg) !important;
+}
+
+/* ---------------- RB LAYOUT ---------------- */
+.rb-root-full { display: flex; flex-direction: column; min-height: 100%; width: 100%; }
+
+/* Header */
+.rb-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 28px;
+  gap:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.12));
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+  box-shadow: 0 6px 18px rgba(2,6,20,0.45);
+}
+.rb-header > div { display:flex; flex-direction:column; gap:6px; }
+.rb-header h1 {
+  margin:0;
+  font-size:1.4rem;
+  color: var(--accent-2);
+  font-weight:900;
+  letter-spacing:0.2px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+.rb-header .muted { color: var(--muted); font-weight:600; font-size:0.95rem; }
+
+/* Header actions (select + export buttons) */
+.rb-header-actions { display:flex; align-items:center; gap:10px; }
+.template-select {
+  padding:8px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.08));
+  color: var(--fg);
+  font-weight:700;
+  box-shadow: var(--soft-elev);
+}
+
+/* ---------------- MAIN GRID ---------------- */
+/* Use .two-column to ensure the same layout if added */
+.rb-main { display:grid; grid-template-columns: 1fr 420px; gap:22px; padding:26px; align-items:start; }
+.rb-form { min-height: 320px; }
+.rb-aside { display:flex; flex-direction:column; gap:14px; }
+
+/* Optional helper classes used earlier */
+.left-column { max-height: calc(100vh - 160px); overflow:auto; padding-right:6px; }
+.right-column { display:flex; flex-direction:column; gap:12px; max-height: calc(100vh - 160px); }
+
+/* ---------------- STEPS / PILL NAV ---------------- */
+.rb-steps { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+.step-btn {
+  background: rgba(255,255,255,0.02);
+  color: var(--fg);
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.03);
+  cursor:pointer;
+  font-weight:800;
+  box-shadow: 0 8px 22px rgba(2,6,20,0.35);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.step-btn:hover { transform: translateY(-3px); }
+.step-btn.active {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 18px 48px rgba(123,62,240,0.12);
+}
+
+/* ---------------- FORM CARD ---------------- */
+.rb-step-card {
+  background: linear-gradient(180deg, var(--card) 0%, var(--card-2) 100%);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--soft-shadow);
+  border: 1px solid var(--border);
+}
+
+/* Form headings */
+.rb-step-card h3 {
+  margin: 0 0 12px 0;
+  color: var(--accent-2);
+  font-weight: 900;
+  font-size: 1.25rem;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.55);
+}
+
+/* subtle hints */
+.rb-hint { color: var(--muted); font-weight:600; margin-top:8px; }
+
+/* ---------------- GRID INPUTS ---------------- */
+.grid-2, .grid-3 { display:flex; gap:12px; margin-bottom:12px; }
+.grid-2 input, .grid-3 input { flex:1; }
+
+/* Inputs and textareas in the resume form */
+.rb-step-card input,
+.rb-step-card textarea,
+.rb-step-card select {
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.03);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.08));
+  color: var(--fg);
+  font-weight:700;
+  box-shadow: inset 0 8px 22px rgba(2,6,20,0.45);
+  outline: none;
+  transition: transform .08s ease, box-shadow .12s ease;
+}
+
+/* placeholder color */
+.rb-step-card input::placeholder,
+.rb-step-card textarea::placeholder { color: rgba(230,238,248,0.35); font-weight:700; }
+
+/* input focus */
+.rb-step-card input:focus,
+.rb-step-card textarea:focus,
+.rb-step-card select:focus {
+  border-color: rgba(168,93,248,0.28);
+  box-shadow: 0 8px 28px rgba(123,62,240,0.08), inset 0 8px 20px rgba(2,6,20,0.45);
+  transform: translateY(-1px);
+}
+
+/* textareas */
+.rb-step-card textarea { min-height:96px; resize:vertical; }
+
+/* chips + skills ui */
+.chips { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.chip { display:flex; gap:8px; align-items:center; background: rgba(255,255,255,0.02); padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.03); }
+.chip input { background: transparent; border: none; color: var(--fg); font-weight:700; padding:0; outline:none; }
+
+/* item-blocks (projects/experience entries) */
+.item-block { background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.06)); padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.02); margin-bottom:10px; }
+
+/* small buttons used inside item-blocks */
+.small-btn { background: rgba(255,255,255,0.02); color: var(--fg); padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.03); cursor:pointer; font-weight:700; }
+
+/* add buttons */
+.add-btn { background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:#fff; padding:8px 12px; border-radius:8px; border:none; cursor:pointer; font-weight:800; box-shadow: 0 10px 30px rgba(123,62,240,0.12); }
+
+/* ---------------- ACTION BUTTONS ---------------- */
+.rb-actions { display:flex; gap:12px; margin-top:16px; }
+.btn {
+  padding:10px 14px; border-radius:10px; border:none; cursor:pointer;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  color: var(--fg); font-weight:800; box-shadow: 0 8px 20px rgba(2,6,20,0.45);
+}
+.btn.primary { background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:#fff; box-shadow: 0 12px 36px rgba(123,62,240,0.12); }
+.btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,0.03); }
+
+/* disabled look */
+.btn[disabled], .small-btn[disabled] { opacity:0.6; cursor:not-allowed; transform:none; }
+
+/* ---------------- ASIDE PANELS (right column) ---------------- */
+.rb-panel {
+  background: linear-gradient(180deg, #07101a 0%, #04121a 100%);
+  color: var(--fg);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 16px;
+  box-shadow: 0 18px 50px rgba(2,6,20,0.6);
+}
+
+/* Strength meter card header */
+.rb-panel h4 { margin:0 0 12px 0; color: var(--accent-2); font-weight:900; }
+
+/* preview wrapper (centred A4 preview) */
+.rb-previewWrap {
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  border-radius: 10px;
+  padding: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height: 220px;
+  box-shadow: inset 0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* small action buttons above preview */
+.rb-preview-actions { display:flex; gap:8px; justify-content:flex-end; margin-bottom:8px; }
+.rb-preview-actions .btn { padding:8px 12px; border-radius:999px; font-weight:800; }
+
+/* ---------------- LivePreviewA4 & sheet ---------------- */
+.live-preview-a4-wrap { height:100%; width:100%; display:flex; align-items:center; justify-content:center; }
+.a4-scale { display:inline-block; transform-origin: top left; }
+.a4-sheet {
+  width: 794px; /* 210mm at 96dpi approximated, used for preview scale in browser */
+  height: 1123px; /* 297mm at 96dpi */
+  background: #fff;
+  border-radius:8px;
+  overflow:hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 12px 36px rgba(2,6,20,0.35);
+}
+.a4-sheet-inner { padding:28px; background: #fff; color:#111; }
+
+/* A4 content typography inside preview */
+.a4-sheet-inner h1 { margin:0 0 6px; color:#0b1b2b; font-weight:800; font-size:1.6rem; }
+.a4-sheet-inner h2 { margin: 6px 0; color:#0b1b2b; font-weight:800; font-size:1.05rem; }
+.a4-sheet-inner p { margin:0 0 10px 0; color:#263238; line-height:1.45; }
+
+/* small 'chip' used for progress on A4 (visible on white) */
+.a4-progress-chip {
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color:#fff; font-weight:800;
+  box-shadow: 0 8px 20px rgba(123,62,240,0.12);
+}
+
+/* ensure long text wraps in preview and does not overflow sheet */
+.a4-sheet-inner .wrap { word-wrap: break-word; white-space: normal; }
+
+/* ---------------- PREVIEW CARD TWEAKS ---------------- */
+.preview-card .section-title { color: #0b1b2b; font-weight:800; }
+.preview-card p, .preview-card .muted { color:#34495e; }
+
+/* ---------------- SMALL UTILITIES ---------------- */
+.muted { color: var(--muted); font-weight:700; }
+.small-muted { color: var(--muted); font-size:0.92rem; }
+
+/* ---------------- VISIBILITY / ACCESSIBILITY STRENGTH ---------------- */
+/* Headings across the page */
+.app-main h1, .app-main h2, .app-main h3, .page-title, .section-title {
+  color: var(--accent-2);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  font-weight:900;
+}
+
+/* Ensure card text is readable */
+.rb-step-card p, .rb-step-card label, .rb-panel p {
+  color: var(--fg);
+  opacity: 0.98;
+  font-weight:700;
+}
+
+/* Focus styles */
+button:focus, input:focus, textarea:focus, select:focus, a:focus {
+  outline: 3px solid rgba(168,93,248,0.14);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 1200px) {
+  .rb-main { grid-template-columns: 1fr 380px; padding:18px; gap:18px; }
+  .a4-sheet { width: 640px; height: 906px; }
+}
+@media (max-width: 1000px) {
+  .rb-main { grid-template-columns: 1fr 320px; }
+  .rb-header h1 { font-size:1.2rem; }
+}
+@media (max-width: 820px) {
+  .rb-main { grid-template-columns: 1fr; }
+  .rb-aside { order: 2; }
+  .rb-form { order: 1; }
+  .a4-sheet { width: 100%; height: auto; }
+}
+
+/* ---------------- LAST RESORT: force dark for any inline white backgrounds ---------------- */
+*[style*="background: white"], *[style*="#fff"], *[style*="#ffffff"], *[class*="white"] {
+  background: linear-gradient(180deg, var(--card) 0%, var(--card-2) 100%) !important;
+  color: var(--fg) !important;
+  border-color: var(--border) !important;
+}
+/* ================================
+   HIGH CONTRAST PLACEMENT THEME
+   (Match Placement Preparation UI)
+   ================================ */
+
+/* PAGE BACKGROUND */
+.rb-root-full {
+  background: radial-gradient(
+      1200px 500px at 20% 10%,
+      rgba(123, 62, 240, 0.12),
+      transparent
+    ),
+    linear-gradient(180deg, #050a12 0%, #03070d 100%);
+}
+
+/* HEADER — DARK SOLID CARD */
+.rb-header {
+  background: linear-gradient(180deg, #050b14 0%, #02060c 100%);
+  border-radius: 18px;
+  margin: 20px;
+  padding: 26px 32px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* HEADER TITLE */
+.rb-header h1 {
+  color: #8b5cf6;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+/* HEADER SUBTEXT */
+.rb-header .muted {
+  color: #9aa4b2;
+  font-weight: 600;
+}
+
+/* MAIN GRID */
+.rb-main {
+  padding: 0 20px 30px;
+}
+
+/* FORM + ASIDE CARDS */
+.rb-step-card,
+.rb-panel {
+  background: linear-gradient(180deg, #050b14 0%, #02060c 100%);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* SECTION TITLES */
+.rb-step-card h3,
+.rb-panel h4 {
+  color: #8b5cf6;
+  font-weight: 900;
+}
+
+/* STEPS BUTTONS */
+.step-btn {
+  background: linear-gradient(180deg, #070f1d, #02060c);
+  border: 1px solid rgba(255,255,255,0.05);
+  color: #e5e7eb;
+}
+
+.step-btn.active {
+  background: linear-gradient(90deg, #7c3aed, #9333ea);
+  color: white;
+  box-shadow: 0 12px 40px rgba(124,58,237,0.45);
+}
+
+/* INPUTS */
+.rb-step-card input,
+.rb-step-card textarea {
+  background: linear-gradient(180deg, #02060c, #050b14);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #e5e7eb;
+}
+
+.rb-step-card input::placeholder,
+.rb-step-card textarea::placeholder {
+  color: #7b8495;
+}
+
+/* BUTTONS */
+.btn {
+  background: linear-gradient(180deg, #070f1d, #02060c);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, #7c3aed, #9333ea);
+  box-shadow: 0 12px 40px rgba(124,58,237,0.5);
+}
+
+/* LIVE PREVIEW PANEL */
+.preview-panel {
+  background: linear-gradient(180deg, #040912 0%, #02060c 100%);
+}
+
+/* REMOVE FOG / GLASS EFFECT */
+.rb-header,
+.rb-step-card,
+.rb-panel {
+  backdrop-filter: none !important;
+}
+/* ================================
+   FIX TEMPLATE DROPDOWN TEXT COLOR
+   ================================ */
+
+/* Dropdown list background */
+.template-select option {
+  color: #000 !important;      /* BLACK text */
+  background-color: #fff;      /* WHITE background */
+  font-weight: 600;
+}
+
+/* Selected option (highlighted row) */
+.template-select option:checked {
+  background-color: #2563eb;   /* blue highlight */
+  color: #fff !important;
+}
+
+/* Hovered option (some browsers) */
+.template-select option:hover {
+  background-color: #e5e7eb;
+  color: #000 !important;
+}
+/* ===============================
+   ATS SCORE CARD
+   =============================== */
+
+.ats-card {
+  background: linear-gradient(180deg, #050b14, #02060c);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.ats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ats-score {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #8b5cf6;
+}
+
+.ats-bar {
+  height: 8px;
+  background: #111827;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.ats-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7c3aed, #9333ea);
+}
+
+.ats-suggestions {
+  margin: 0;
+  padding-left: 16px;
+  color: #9ca3af;
+}
+/* ===============================
+   ATS RESUME SCORE CARD
+   =============================== */
+
+.ats-card {
+  background: linear-gradient(180deg, #050b14, #02060c);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+}
+
+.ats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ats-header h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #a855f7;
+}
+
+.ats-score {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #8b5cf6;
+}
+
+.ats-bar {
+  height: 8px;
+  background: #111827;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.ats-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7c3aed, #9333ea);
+}
+
+.ats-status {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.ats-status .ok { color: #22c55e; }
+.ats-status .warn { color: #facc15; }
+.ats-status .bad { color: #ef4444; }
+
+.ats-suggestions ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+/* ===============================
+   STICKY LIVE PREVIEW PANEL
+   =============================== */
+
+.rb-aside {
+  position: sticky;
+  top: 90px; /* below header */
+  align-self: flex-start;
+}
+
+/* prevent preview from stretching page */
+.preview-panel {
+  max-height: calc(100vh - 120px);
+  overflow: hidden;
+}
+/* ===============================
+   LIVE PREVIEW SCALE FIX
+   =============================== */
+
+.rb-previewWrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Scale A4 preview safely */
+.a4-scale {
+  transform: scale(0.72);
+  transform-origin: top center;
+}
+
+/* prevent white overflow */
+.a4-sheet {
+  margin: 0 auto;
+}
+/* ===============================
+   LIVE PREVIEW HEADER
+   =============================== */
+
+.preview-panel h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #a855f7;
+}
+
+.preview-panel .btn {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+/* ===============================
+   RIGHT COLUMN FIX (NO OVERLAP)
+   =============================== */
+
+.rb-aside {
+  position: sticky;
+  top: 88px;                 /* below header */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;                 /* space between cards */
+  align-self: flex-start;
+}
+
+/* Each panel must respect flow */
+.rb-panel {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* ===============================
+   LIVE PREVIEW HEIGHT CONTROL
+   =============================== */
+
+.preview-panel {
+  max-height: 520px;         /* prevents push-down overlap */
+  overflow: hidden;
+}
+
+/* Preview content only scrolls internally if needed */
+.rb-previewWrap {
+  overflow: hidden;
+}
+
+/* A4 scaling */
+.a4-scale {
+  transform: scale(0.7);
+  transform-origin: top center;
+}
+.rb-previewWrap {
+  scroll-behavior: smooth;
+}
+
+.a4-scale {
+  transform: scale(0.78);
+  transform-origin: top center;
+}
+
+.a4-sheet {
+  background: #ffffff;
+  color: #000;
+  padding: 24px;
+  border-radius: 6px;
+}

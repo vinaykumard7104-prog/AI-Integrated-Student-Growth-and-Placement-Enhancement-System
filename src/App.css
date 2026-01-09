@@ -1,0 +1,148 @@
+/* --------------------------
+   APP CONTAINER
+---------------------------*/
+.app-container {
+  max-width: 750px;
+  margin: auto;
+  padding: 20px;
+  text-align: center;
+}
+
+/* --------------------------
+   BACK BUTTON
+---------------------------*/
+.back-btn {
+  background: black;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+.back-btn:hover {
+  background: #444;
+}
+
+/* --------------------------
+   QUIZ CONTAINER
+---------------------------*/
+.quiz-container {
+  background: white;
+  padding: 30px;
+  max-width: 700px;
+  margin: 25px auto;
+  border-radius: 16px;
+  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* --------------------------
+   LEVEL BUTTONS
+---------------------------*/
+.level-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.level-buttons button {
+  background: #007b7f;
+  border: none;
+  padding: 12px 20px;
+  color: white;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: 0.2s ease;
+}
+
+.level-buttons button:hover {
+  background: #005f62;
+  transform: scale(1.05);
+}
+
+/* --------------------------
+   START QUIZ BUTTON
+---------------------------*/
+.start-btn {
+  background: #0a8d00;
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 10px;
+  color: white;
+  border: none;
+  margin-top: 20px;
+}
+.start-btn:hover {
+  background: #086b00;
+  transform: scale(1.05);
+}
+
+/* --------------------------
+   QUESTION BOX
+---------------------------*/
+.question-box {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.question-box h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+/* --------------------------
+   OPTIONS BUTTONS
+---------------------------*/
+.option-btn {
+  width: 100%;
+  padding: 12px;
+  background: #e3f7ff;
+  border: 2px solid #b4dfff;
+  border-radius: 8px;
+  margin: 8px 0;
+  text-align: left;
+  font-size: 16px;
+  transition: 0.2s ease;
+}
+
+.option-btn:hover {
+  background: #cceeff;
+  border-color: #89d0ff;
+  transform: scale(1.02);
+}
+
+/* --------------------------
+   TIMER
+---------------------------*/
+.timer {
+  background: #ffe8a6;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+/* --------------------------
+   RESULT
+---------------------------*/
+.result-box {
+  padding: 20px;
+  font-size: 20px;
+}
+
+.restart-btn {
+  padding: 12px 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  margin-top: 20px;
+}
+.restart-btn:hover {
+  background: #005fcc;
+}

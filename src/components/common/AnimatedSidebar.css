@@ -1,0 +1,4 @@
+/* src/components/common/AnimatedSidebar.css */
+.animated-sidebar .sidebar-link { transition: background .18s, transform .12s; }
+.animated-sidebar .sidebar-link.active { transform: translateX(2px); }
+.animated-sidebar .sidebar-link .label { white-space: nowrap; }

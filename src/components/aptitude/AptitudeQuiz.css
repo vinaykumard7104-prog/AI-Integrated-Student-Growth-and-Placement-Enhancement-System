@@ -1,0 +1,231 @@
+/* src/components/AptitudeQuiz.css */
+
+/* Page bg and overlay */
+.aq-page {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.aq-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2,6,23,0.45) 0%, rgba(2,6,23,0.6) 100%);
+  backdrop-filter: blur(6px);
+  z-index: 0;
+}
+
+/* main container centers content */
+.aq-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Header */
+.aq-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  color: #fff;
+}
+
+.aq-header.small h2 { margin: 0; font-size: 20px; color: #f8fafc; }
+.aq-header .muted { color: rgba(248,250,252,0.8); font-size: 13px; }
+
+/* glass card */
+.aq-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border-radius: 14px;
+  padding: 18px;
+  color: #0b1720;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* make card look glass-like */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  color: #f8fafc;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* rows and inputs */
+.aq-row { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.aq-row label { min-width: 140px; color: rgba(248,250,252,0.9); font-weight: 600; font-size: 14px; }
+.aq-row input[type="number"], .aq-row select {
+  padding: 8px 10px; border-radius: 8px; border: none; outline: none;
+  background: rgba(0,0,0,0.35); color: #fff; font-size: 14px;
+  min-width: 140px;
+}
+
+/* grid for config */
+.aq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+
+/* actions */
+.aq-actions { display: flex; gap: 10px; margin-top: 8px; align-items: center; }
+
+.btn {
+  border-radius: 10px; padding: 10px 14px; border: none; cursor: pointer;
+  font-weight: 600; transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  box-shadow: 0 4px 12px rgba(2,6,23,0.5);
+}
+
+.btn.primary { background: linear-gradient(90deg,#3b82f6,#7c3aed); color: white; }
+.btn.ghost { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.06); }
+.btn.small { padding: 8px 10px; font-size: 13px; border-radius: 8px; background: rgba(255,255,255,0.04); color: #fff; }
+
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(2,6,23,0.7); }
+
+/* progress */
+.progress-wrap { height: 8px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #34d399, #60a5fa);
+  width: 0%;
+  transition: width 600ms cubic-bezier(.22,.9,.15,1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* question block */
+.q-block { display: flex; flex-direction: column; gap: 12px; }
+.q-number { color: rgba(248,250,252,0.8); font-weight: 700; }
+.q-text { font-size: 18px; color: #f8fafc; font-weight: 700; }
+.q-text.large { font-size: 20px; }
+.explain { font-size: 13px; color: rgba(248,250,252,0.9); }
+
+/* options */
+.options { display: grid; gap: 10px; margin-top: 6px; }
+.opt-btn {
+  display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02);
+  color: #f8fafc; cursor: pointer; text-align: left; transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+}
+.opt-btn:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(2,6,23,0.5); }
+.opt-btn .opt-letter { width: 36px; height: 36px; border-radius: 8px; display:flex; align-items:center; justify-content:center; font-weight:800; background: rgba(255,255,255,0.03); color: #fff; }
+.opt-btn .opt-text { flex: 1; }
+
+/* chosen state */
+.opt-btn.chosen { background: linear-gradient(90deg,#dcfce7,#bbf7d0); color: #065f46; border-color: rgba(6,95,70,0.12); transform: scale(1.01); }
+/* correct / wrong visual in review */
+.review-item.correct { border-left: 6px solid #10b981; padding-left: 12px; margin-bottom: 8px; }
+.review-item.wrong { border-left: 6px solid #ef4444; padding-left: 12px; margin-bottom: 8px; }
+
+/* statistics box */
+.stats { display: flex; gap: 18px; align-items: center; justify-content: space-between; color: #fff; }
+.stats .big { font-size: 28px; font-weight: 800; color: #fff; }
+
+/* footer */
+.aq-footer { text-align: center; margin-top: 12px; color: rgba(248,250,252,0.8); }
+
+/* small responsive */
+@media (max-width: 900px) {
+  .aq-grid { grid-template-columns: 1fr; }
+  .aq-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+
+/* animations */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+.fade-in-up { animation: fadeInUp .6s ease both; }
+.fade-in-down { animation: fadeInDown .55s ease both; }
+
+/* subtle focus styles */
+.opt-btn:focus { outline: 3px solid rgba(96,165,250,0.22); }
+
+/* accessibility tweaks */
+.btn:focus, .opt-btn:focus { box-shadow: 0 8px 22px rgba(2,6,23,0.7); transform: translateY(-2px); }
+/* =====================================================
+   ASSIGNMENT THEME OVERRIDE FOR APTITUDE
+   (NO LOGIC IMPACT)
+===================================================== */
+
+.aptitude-shell {
+  background: radial-gradient(circle at top, #0b1020, #05070d);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+}
+
+/* Disable image dominance */
+.aq-page {
+  background-image: none !important;
+}
+
+/* Match assignment container */
+.assignment-shell {
+  background: transparent;
+}
+
+/* Header like Assignments */
+.assignment-header {
+  background: linear-gradient(180deg, #0a0f1c, #05070d);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.assignment-header h1,
+.assignment-header h2 {
+  color: var(--accent);
+}
+
+/* Main card like Assignments */
+.assignment-card {
+  background: linear-gradient(180deg, #0a0f1c, #05070d);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+/* Inputs match assignment */
+.assignment-card input,
+.assignment-card select {
+  background: #0c1222;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--fg);
+  border-radius: 10px;
+}
+
+/* Buttons alignment */
+.assignment-card .btn {
+  border-radius: 12px;
+}
+
+/* Tip styling */
+.aq-footer,
+.aptitude-tip {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+/* ===== Fix select dropdown text color ===== */
+
+/* Selected value (closed select) */
+.aq-card select {
+  color: #ffffff;            /* keep selected value white */
+  background-color: #1f2937; /* dark background */
+}
+
+/* Dropdown options (opened list) */
+.aq-card select option {
+  color: #000000;            /* BLACK text */
+  background-color: #ffffff; /* white dropdown background */
+}
+
+/* Hover / selected option */
+.aq-card select option:checked,
+.aq-card select option:hover {
+  background-color: #2563eb; /* blue highlight */
+  color: #000000;            /* keep text BLACK */
+}
